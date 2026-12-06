@@ -1,0 +1,10 @@
+{
+  "appId": "de.jonna.pinkelkarte",
+  "appName": "Pinkelkarte",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#1d2b3a",
+    "appendUserAgent": "Pinkelkarte-iOS/1.0"
+  }
+}

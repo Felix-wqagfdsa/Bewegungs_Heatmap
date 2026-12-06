@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2b3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Pinkelkarte</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <div id="status" class="status hidden">
+    <span class="dot"></span><span id="statusText">Aufzeichnung läuft</span>
+  </div>
+
+  <nav class="bar">
+    <button id="btnTrack" class="btn primary">▶ Aufzeichnen</button>
+    <button id="btnSpot" class="btn pee" title="Pinkelort hier eintragen">💧 Pinkelort</button>
+    <button id="btnMenu" class="btn icon" title="Menü">☰</button>
+  </nav>
+
+  <!-- Pinkelort bearbeiten -->
+  <dialog id="spotDialog">
+    <form method="dialog" id="spotForm">
+      <h2 id="spotTitle">Neuer Pinkelort</h2>
+      <p class="muted" id="spotCoords"></p>
+      <label>Notiz
+        <input name="note" maxlength="200" placeholder="z. B. hinter der Hecke am Spielplatz">
+      </label>
+      <label>Wann
+        <input name="when" type="datetime-local" required>
+      </label>
+      <label>Diskretion
+        <div class="stars" id="stars">
+          <button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button>
+        </div>
+      </label>
+      <div class="row">
+        <button type="button" id="spotDelete" class="btn danger">Löschen</button>
+        <span class="grow"></span>
+        <button value="cancel" class="btn">Abbrechen</button>
+        <button value="save" class="btn primary">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Menü -->
+  <dialog id="menu" class="sheet">
+    <div class="sheet-head">
+      <h2>Pinkelkarte</h2>
+      <button class="btn icon" id="menuClose">✕</button>
+    </div>
+
+    <section>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section>
+      <h3>Heatmap-Zeitraum</h3>
+      <select id="range">
+        <option value="0">Alles</option>
+        <option value="1">Heute</option>
+        <option value="7">Letzte 7 Tage</option>
+        <option value="30">Letzte 30 Tage</option>
+        <option value="365">Letztes Jahr</option>
+      </select>
+      <label class="check"><input type="checkbox" id="showHeat" checked> Heatmap anzeigen</label>
+      <label class="check"><input type="checkbox" id="showSpots" checked> Pinkelorte anzeigen</label>
+      <label class="check"><input type="checkbox" id="keepAwake" checked> Bildschirm während Aufzeichnung anlassen</label>
+    </section>
+
+    <section>
+      <h3>Pinkelorte</h3>
+      <ul id="spotList" class="list"></ul>
+      <p class="muted small">Tipp: Lange auf die Karte drücken, um einen Ort nachträglich einzutragen.</p>
+    </section>
+
+    <section>
+      <h3>Daten (nur auf diesem Gerät)</h3>
+      <div class="row wrap">
+        <button class="btn" id="btnExport">⬇ Backup exportieren</button>
+        <label class="btn">⬆ Backup importieren<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
+      </div>
+      <div class="row wrap">
+        <button class="btn danger" id="btnClearTrack">Bewegungsdaten löschen</button>
+        <button class="btn danger" id="btnClearAll">Alles löschen</button>
+      </div>
+      <p class="muted small" id="persistInfo"></p>
+    </section>
+
+    <section>
+      <a class="btn" href="anleitung.html" style="text-decoration:none;width:100%">ℹ️ Anleitung &amp; Hilfe</a>
+    </section>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/leaflet-heat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

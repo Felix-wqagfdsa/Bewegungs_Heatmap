@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d2b3a">
+  <title>Pinkelkarte – So funktioniert's</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root { --bg:#1d2b3a; --fg:#f3f6f9; --muted:#9fb0c0; --card:#26384b; --accent:#2f80ed; --pee:#f2c94c; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { text-align:center; padding: 24px 0 8px; }
+    header img { width: 96px; height: 96px; border-radius: 22px; }
+    h1 { font-size: 34px; margin: 12px 0 4px; }
+    h2 { font-size: 22px; margin: 40px 0 10px; }
+    h3 { font-size: 17px; margin: 18px 0 4px; }
+    p, li { color: #dfe7ee; }
+    .lead { color: var(--muted); font-size: 18px; }
+    .cta { display:inline-block; margin-top:18px; padding:14px 26px; border-radius:14px; background:var(--pee);
+      color:#3a2c00; font-weight:700; text-decoration:none; font-size:18px; }
+    .card { background: var(--card); border-radius: 16px; padding: 16px 20px; margin: 12px 0; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid .card { margin: 0; }
+    .grid b { display:block; font-size: 18px; margin-bottom: 4px; }
+    .note { border-left: 4px solid var(--pee); }
+    ol { padding-left: 22px; }
+    kbd { background:#0003; border-radius:6px; padding:1px 7px; font: inherit; }
+    a { color: #8cc0ff; }
+    footer { margin-top: 48px; color: var(--muted); font-size: 14px; text-align:center; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon-192.png" alt="">
+    <h1>Pinkelkarte</h1>
+    <p class="lead">Zeigt dir als Heatmap, wo du dich herumtreibst, und merkt sich jeden Ort, an dem du schon mal in die Büsche musstest.</p>
+    <a class="cta" href="./">App öffnen →</a>
+  </header>
+
+  <h2>Was die App kann</h2>
+  <div class="grid">
+    <div class="card"><b>🔥 Bewegungs-Heatmap</b>Zeichnet deine GPS-Position auf. Wo du oft oder lange bist, wird die Karte rot.</div>
+    <div class="card"><b>💧 Pinkelorte</b>Ein Tipp speichert deinen Standort mit Notiz, Uhrzeit und Diskretions-Sternen.</div>
+    <div class="card"><b>🔒 Nur auf deinem Handy</b>Kein Konto, kein Server, keine Cloud. Die Daten verlassen dein Gerät nicht.</div>
+    <div class="card"><b>📴 Offline</b>Funktioniert auch ohne Netz. Schon besuchte Kartenausschnitte sind zwischengespeichert.</div>
+  </div>
+
+  <h2>Installieren</h2>
+  <p>Die Pinkelkarte ist eine Web-App. Du lädst sie nicht aus dem App Store, sondern legst sie dir direkt aus dem Browser auf den Home-Bildschirm.</p>
+  <div class="card">
+    <h3>iPhone</h3>
+    <ol>
+      <li>Diese Seite in <b>Safari</b> öffnen und auf <b>App öffnen</b> tippen.</li>
+      <li>Unten auf <kbd>Teilen</kbd> (Quadrat mit Pfeil) tippen.</li>
+      <li><b>Zum Home-Bildschirm</b> wählen → <b>Hinzufügen</b>.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Android</h3>
+    <ol>
+      <li>Diese Seite in <b>Chrome</b> öffnen und auf <b>App öffnen</b> tippen.</li>
+      <li>Oben rechts auf <kbd>⋮</kbd> tippen.</li>
+      <li><b>App installieren</b> bzw. <b>Zum Startbildschirm hinzufügen</b> wählen.</li>
+    </ol>
+  </div>
+  <p>Beim ersten Start fragt das Handy, ob die App deinen Standort verwenden darf. Bitte mit <b>Erlauben</b> beantworten.</p>
+
+  <h2>Benutzen</h2>
+  <div class="card">
+    <h3>▶ Aufzeichnen</h3>
+    <p>Startet die Aufzeichnung. Die App speichert einen Punkt, sobald du dich 15 m bewegt hast, und mindestens einmal pro Minute. Wo du länger bleibst, wird die Heatmap deshalb heißer. Ungenaue GPS-Messungen werden verworfen. <b>■ Stopp</b> beendet die Aufzeichnung.</p>
+    <h3>💧 Pinkelort</h3>
+    <p>Speichert deinen aktuellen Standort. Du kannst eine Notiz dazuschreiben („hinter der Hecke am Spielplatz“) und mit 1–5 Sternen bewerten, wie diskret der Ort war.</p>
+    <h3>Nachträglich eintragen</h3>
+    <p><b>Lange auf die Karte drücken</b>, dann landet der Ort genau dort. Auf einen 💧 tippen, um ihn zu bearbeiten oder zu löschen.</p>
+    <h3>☰ Menü</h3>
+    <p>Statistik (Punkte, Kilometer, Anzahl der Orte), Zeitraum der Heatmap (heute, 7 Tage, 30 Tage, Jahr, alles), Ebenen ein- und ausblenden, Liste aller Pinkelorte, Backup und Löschen.</p>
+  </div>
+
+  <div class="card note">
+    <h3>⚠️ Wichtig: Die App muss offen bleiben</h3>
+    <p>Eine Web-App darf nur aufzeichnen, solange sie im Vordergrund ist. Wenn du die App wechselst oder den Bildschirm sperrst, pausiert die Aufzeichnung. Sobald du sie wieder öffnest, läuft sie weiter. Die Einstellung <b>„Bildschirm während Aufzeichnung anlassen“</b> verhindert, dass das Handy von selbst sperrt. Dabei verbraucht es mehr Akku, also am besten den Bildschirm dunkel drehen.</p>
+  </div>
+
+  <h2>Deine Daten</h2>
+  <p>Alles liegt ausschließlich im Speicher des Browsers auf deinem Handy. Diese Website liefert nur die App selbst aus und bekommt nie zu sehen, wo du warst. Nur die Kartenbilder werden von OpenStreetMap geladen, und zwar wie bei jeder anderen Karten-App nach Kartenausschnitt, nicht nach deinen GPS-Punkten.</p>
+  <div class="card note">
+    <h3>💾 Backup machen</h3>
+    <p>Wenn du die Browserdaten löschst oder die App entfernst, sind deine Daten weg. Unter <b>☰ → Backup exportieren</b> sicherst du alles als Datei, zum Beispiel in deinen Dateien oder per Mail an dich selbst. Mit <b>Backup importieren</b> holst du sie zurück, auch auf ein neues Handy. Doppelte Einträge werden dabei übersprungen.</p>
+  </div>
+
+  <h2>Häufige Fragen</h2>
+  <h3>Die Heatmap ist leer.</h3>
+  <p>Prüfe im Menü, ob der Zeitraum passt und „Heatmap anzeigen“ an ist. Drinnen ist das GPS oft zu ungenau, dann werden keine Punkte gespeichert.</p>
+  <h3>„Standortzugriff verweigert“</h3>
+  <p>iPhone: Einstellungen → Datenschutz → Ortungsdienste → Safari-Websites → „Beim Verwenden“. Android: lange auf das App-Symbol drücken → App-Info → Berechtigungen → Standort.</p>
+  <h3>Kostet das was?</h3>
+  <p>Nein. Keine Werbung, keine Anmeldung, kein Tracking.</p>
+
+  <footer><a href="datenschutz.html">Datenschutz</a> · Kartendaten © OpenStreetMap-Mitwirkende · Gebaut mit Leaflet</footer>
+</main>
+</body>
+</html>
