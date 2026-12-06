@@ -28,6 +28,14 @@
     ol { padding-left: 22px; }
     kbd { background:#0003; border-radius:6px; padding:1px 7px; font: inherit; }
     a { color: #8cc0ff; }
+    code { background:#0003; border-radius:6px; padding:1px 6px; font-size: 15px; }
+    pre { background:#0f1924; border-radius:12px; padding:14px 16px; overflow-x:auto; font-size:14px; line-height:1.5; }
+    table { width:100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 15px; }
+    th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid #3b5068; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    details { background: var(--card); border-radius: 14px; padding: 12px 18px; margin: 10px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    details[open] summary { margin-bottom: 8px; }
     footer { margin-top: 48px; color: var(--muted); font-size: 14px; text-align:center; }
   </style>
 </head>
@@ -38,6 +46,7 @@
     <h1>Pinkelkarte</h1>
     <p class="lead">Zeigt dir als Heatmap, wo du dich herumtreibst, und merkt sich jeden Ort, an dem du schon mal in die Büsche musstest.</p>
     <a class="cta" href="./">App öffnen →</a>
+    <p><a href="#iphone-app">📱 Anleitung für die iPhone-App &amp; den App Store</a></p>
   </header>
 
   <h2>Was die App kann</h2>
@@ -83,6 +92,7 @@
   <div class="card note">
     <h3>⚠️ Wichtig: Die App muss offen bleiben</h3>
     <p>Eine Web-App darf nur aufzeichnen, solange sie im Vordergrund ist. Wenn du die App wechselst oder den Bildschirm sperrst, pausiert die Aufzeichnung. Sobald du sie wieder öffnest, läuft sie weiter. Die Einstellung <b>„Bildschirm während Aufzeichnung anlassen“</b> verhindert, dass das Handy von selbst sperrt. Dabei verbraucht es mehr Akku, also am besten den Bildschirm dunkel drehen.</p>
+    <p>Wer auch bei gesperrtem Bildschirm aufzeichnen will, braucht die <a href="#iphone-app">iPhone-App</a>.</p>
   </div>
 
   <h2>Deine Daten</h2>
@@ -99,6 +109,128 @@
   <p>iPhone: Einstellungen → Datenschutz → Ortungsdienste → Safari-Websites → „Beim Verwenden“. Android: lange auf das App-Symbol drücken → App-Info → Berechtigungen → Standort.</p>
   <h3>Kostet das was?</h3>
   <p>Nein. Keine Werbung, keine Anmeldung, kein Tracking.</p>
+
+  <h2 id="iphone-app">📱 Für Jonna: Die iPhone-App mit Aufzeichnung im Hintergrund</h2>
+  <p>Die Pinkelkarte gibt es auch als echte iPhone-App. Sie kann alles, was die Web-App kann, und <b>zeichnet zusätzlich bei gesperrtem Bildschirm weiter auf</b>. Die Daten bleiben auch hier nur auf dem iPhone. Den Code dafür findest du im Ordner <code>native/</code> im <a href="https://github.com/Felix-wqagfdsa/Bewegungs_Heatmap">GitHub-Repository</a>.</p>
+  <div class="card note">
+    <p><b>Wichtig:</b> Apple verlangt für iPhone-Apps einen <b>Mac mit Xcode</b>. Ohne Mac geht es leider nicht.</p>
+  </div>
+
+  <h3>1. Was du brauchst</h3>
+  <table>
+    <tr><th>Was</th><th>Wofür</th><th>Kosten</th></tr>
+    <tr><td>Mac mit aktuellem macOS</td><td>Xcode läuft nur auf dem Mac</td><td>–</td></tr>
+    <tr><td><b>Xcode</b> (Mac App Store)</td><td>App bauen und aufs iPhone bringen</td><td>kostenlos</td></tr>
+    <tr><td><b>Node.js 24</b> oder neuer (<a href="https://nodejs.org">nodejs.org</a>)</td><td>Projekt einrichten</td><td>kostenlos</td></tr>
+    <tr><td>Apple-ID</td><td>Auf dem eigenen iPhone testen</td><td>kostenlos</td></tr>
+    <tr><td><b>Apple Developer Program</b></td><td>Nur für App Store oder TestFlight</td><td>99 €/Jahr</td></tr>
+  </table>
+
+  <h3>2. Projekt auf dem Mac einrichten (einmalig)</h3>
+  <p>Im Terminal auf dem Mac:</p>
+  <pre>git clone https://github.com/Felix-wqagfdsa/Bewegungs_Heatmap.git
+cd Bewegungs_Heatmap/native
+npm install
+npm run ios:init
+npm run open</pre>
+  <p><code>ios:init</code> erstellt das Xcode-Projekt, trägt die Standort-Berechtigungen ein (auch für den Hintergrund) und setzt das App-Icon. <code>open</code> öffnet das Projekt in Xcode.</p>
+  <p><b>Bundle-ID:</b> Intern heißt die App <code>de.jonna.pinkelkarte</code>. Diese Kennung muss weltweit einmalig sein. Wenn Xcode meckert, nimm eine eigene, z. B. <code>de.jonnanachname.pinkelkarte</code>, und trag sie an zwei Stellen gleich ein: in <code>native/capacitor.config.json</code> bei <code>appId</code> und in Xcode (siehe unten).</p>
+
+  <h3>3. Auf dem eigenen iPhone testen (kostenlos)</h3>
+  <div class="card">
+    <ol>
+      <li>In Xcode links auf <b>App</b> (blaues Symbol) klicken → Tab <b>Signing &amp; Capabilities</b>.</li>
+      <li>Bei <b>Team</b> deine Apple-ID wählen (ggf. „Add an Account…“).</li>
+      <li>Prüfen: Unter <b>Background Modes</b> ist <b>Location updates</b> angehakt. Falls „Background Modes“ fehlt: <b>+ Capability</b> → „Background Modes“ → „Location updates“.</li>
+      <li>iPhone per Kabel anschließen. Auf dem iPhone <b>Einstellungen → Datenschutz &amp; Sicherheit → Entwicklermodus</b> einschalten (das iPhone startet neu).</li>
+      <li>Oben in Xcode das iPhone als Ziel wählen und auf <kbd>▶</kbd> klicken.</li>
+      <li>Beim ersten Mal auf dem iPhone: <b>Einstellungen → Allgemein → VPN &amp; Geräteverwaltung</b> → der Entwickler-App vertrauen.</li>
+      <li>In der App auf <b>Aufzeichnen</b> tippen und den Standort erlauben. Für den Hintergrund: <b>Einstellungen → Pinkelkarte → Standort → „Immer“</b>.</li>
+    </ol>
+    <p>Mit einer kostenlosen Apple-ID läuft die App <b>7 Tage</b>. Danach das iPhone wieder anschließen und <kbd>▶</kbd> drücken; deine Daten bleiben erhalten. Mit dem Developer Program hält sie ein Jahr.</p>
+    <p>Nach Änderungen an der Web-App: <code>npm run sync</code> ausführen und in Xcode erneut <kbd>▶</kbd> drücken.</p>
+  </div>
+
+  <h3>4. Ab in den App Store</h3>
+  <div class="card note">
+    <p><b>Tipp vorab:</b> Wenn die App nur für dich und ein paar Freund:innen gedacht ist, reicht <b>TestFlight</b> (Schritt E). Für interne Tester:innen prüft Apple nichts, und ein Build hält 90 Tage.</p>
+  </div>
+
+  <details>
+    <summary>A. Apple Developer Program beitreten</summary>
+    <ul>
+      <li><a href="https://developer.apple.com/programs/">developer.apple.com/programs</a> → <b>Enroll</b> als <b>Einzelperson</b>.</li>
+      <li>Du brauchst eine Apple-ID mit Zwei-Faktor-Authentifizierung und einen Ausweis (Verifizierung über die Apple-Developer-App).</li>
+      <li>Es kostet 99 €/Jahr, die Freischaltung dauert meist 1–2 Tage.</li>
+      <li>Als Einzelperson steht <b>dein echter Name</b> als Anbieterin im App Store.</li>
+      <li>Für die EU fragt Apple nach dem „Trader“-Status (Digital Services Act). Privat und ohne Einnahmen: „kein Händler“ (non-trader).</li>
+    </ul>
+  </details>
+  <details>
+    <summary>B. App in App Store Connect anlegen</summary>
+    <p><a href="https://appstoreconnect.apple.com">appstoreconnect.apple.com</a> → <b>Apps → + → Neue App</b></p>
+    <ul>
+      <li>Plattform: iOS</li>
+      <li>Name: z. B. <i>Pinkelkarte</i>. Ist er vergeben, eine Variante wie „Pinkelkarte – Heatmap“.</li>
+      <li>Primäre Sprache: Deutsch</li>
+      <li>Bundle-ID: dieselbe wie in Xcode</li>
+      <li>SKU: beliebig, z. B. <code>pinkelkarte1</code></li>
+    </ul>
+  </details>
+  <details>
+    <summary>C. Store-Seite ausfüllen</summary>
+    <ul>
+      <li><b>Beschreibung:</b> gern mit Humor, aber nicht zum Gesetzesverstoß auffordern. Wildpinkeln ist in Deutschland eine Ordnungswidrigkeit. Besser „Notfall-Orte merken“ als „wo man nicht erwischt wird“. Erwähne, dass GPS im Hintergrund Akku kostet.</li>
+      <li><b>Screenshots:</b> Pflicht für das größte iPhone (6,9″, 1320 × 2868). In Xcode den Simulator <b>iPhone 17 Pro Max</b> starten, App öffnen, <kbd>⌘ S</kbd>.</li>
+      <li><b>Datenschutzrichtlinie (URL):</b> <a href="datenschutz.html">diese Seite</a>. Vorher unten Name und E-Mail eintragen lassen.</li>
+      <li><b>Support-URL:</b> die Adresse dieser Anleitung.</li>
+      <li><b>App-Datenschutz:</b> „Keine Daten erfasst“, denn die App sendet nichts an dich oder Dritte.</li>
+      <li><b>Altersfreigabe:</b> Fragebogen ehrlich ausfüllen. <b>Kategorie:</b> Navigation oder Lifestyle. <b>Preis:</b> kostenlos.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>D. Build hochladen</summary>
+    <ol>
+      <li>In Xcode oben als Ziel <b>Any iOS Device (arm64)</b> wählen.</li>
+      <li>Menü <b>Product → Archive</b>.</li>
+      <li>Im Organizer: <b>Distribute App → App Store Connect → Upload</b>.</li>
+      <li>Nach 10–30 Minuten erscheint der Build in App Store Connect.</li>
+    </ol>
+    <p>Bei jedem neuen Upload die <b>Build-Nummer</b> erhöhen (Xcode → App → General → Build).</p>
+  </details>
+  <details>
+    <summary>E. Mit TestFlight testen</summary>
+    <p>In App Store Connect → <b>TestFlight</b>: Trag dich selbst als interne Testerin ein und installiere die App über die TestFlight-App auf dem iPhone.</p>
+  </details>
+  <details>
+    <summary>F. Zur Prüfung einreichen</summary>
+    <p>Bei der Version den Build auswählen → <b>Zur Prüfung hinzufügen</b>. Die Prüfung dauert meist 1–2 Tage. In das Feld <b>„Notizen für die Prüfung“</b> diesen Text kopieren:</p>
+    <pre>The app records the user's location only after they tap "Aufzeichnen" (Record)
+to build a personal heatmap of places they have visited. Background location is
+used so recording continues while the phone is locked; it stops when the user
+taps "Stopp". All data is stored locally on the device; nothing is sent to any
+server. No account is needed.
+To test: tap "Aufzeichnen", walk around or simulate a location, then tap
+"Pinkelort" to save a spot.</pre>
+  </details>
+  <details>
+    <summary>Worauf Apple besonders achtet</summary>
+    <ul>
+      <li><b>Standort im Hintergrund</b> (Richtlinien 2.5.4, 5.1.5): ✔ nur nach Tipp auf „Aufzeichnen“, Zweck in den Berechtigungstexten erklärt.</li>
+      <li><b>Datenschutzrichtlinie</b> (5.1.1): ✔ vorhanden, Kontakt noch eintragen.</li>
+      <li><b>„Nur eine Website in einer Hülle“</b> (4.2): ⚠️ Risiko. Die Aufzeichnung im Hintergrund ist ein echter Mehrwert. Lehnt Apple ab, in der Antwort darauf hinweisen.</li>
+      <li><b>Anstößige Inhalte</b> (1.1): ⚠️ Beschreibung humorvoll, aber nicht anstößig halten.</li>
+      <li><b>Kartenmaterial:</b> ⚠️ Die Karte kommt von OpenStreetMap. Deren Regeln erlauben das nicht für eine öffentlich verbreitete App mit vielen Nutzer:innen. Vor dem Store-Release zu einem Dienst wie MapTiler, Stadia Maps oder Thunderforest wechseln (kostenloses Kontingent, eine Zeile in <code>app.js</code>) und die Datenschutzerklärung anpassen.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Häufige Probleme</summary>
+    <ul>
+      <li><b>„Failed to register bundle identifier“:</b> Die Bundle-ID ist vergeben → eigene wählen (Schritt 2).</li>
+      <li><b>„The Capacitor CLI requires NodeJS &gt;=24“:</b> neueres Node.js installieren.</li>
+      <li><b>Aufzeichnung stoppt im Hintergrund:</b> Standort muss auf „Immer“ stehen, und „Location updates“ muss angehakt sein.</li>
+    </ul>
+  </details>
 
   <footer><a href="datenschutz.html">Datenschutz</a> · Kartendaten © OpenStreetMap-Mitwirkende · Gebaut mit Leaflet</footer>
 </main>

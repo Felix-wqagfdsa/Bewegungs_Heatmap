@@ -1,4 +1,4 @@
-const APP = 'pinkelkarte-v3';
+const APP = 'pinkelkarte-v4';
 const TILES = 'pinkelkarte-tiles';
 const SHELL = ['./', 'index.html', 'anleitung.html', 'datenschutz.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'vendor/leaflet-heat.js'];
